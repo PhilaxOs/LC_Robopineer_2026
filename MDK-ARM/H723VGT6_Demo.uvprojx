@@ -383,57 +383,12 @@
       </TargetOption>
       <Groups>
         <Group>
-          <GroupName>User_chariot</GroupName>
-          <Files>
-            <File>
-              <FileName>crt_chassis.cpp</FileName>
-              <FileType>8</FileType>
-              <FilePath>..\User_chariot\Chassis\crt_chassis.cpp</FilePath>
-            </File>
-            <File>
-              <FileName>crt_weapons.cpp</FileName>
-              <FileType>8</FileType>
-              <FilePath>..\User_chariot\Weapons\crt_weapons.cpp</FilePath>
-            </File>
-            <File>
-              <FileName>crt_chassis.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\User_chariot\Chassis\crt_chassis.h</FilePath>
-            </File>
-            <File>
-              <FileName>crt_weapons.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\User_chariot\Weapons\crt_weapons.h</FilePath>
-            </File>
-            <File>
-              <FileName>KFS.cpp</FileName>
-              <FileType>8</FileType>
-              <FilePath>..\User_chariot\KFS\KFS.cpp</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>User_tsk</GroupName>
           <Files>
             <File>
               <FileName>tsk_config_and_callback.cpp</FileName>
               <FileType>8</FileType>
               <FilePath>..\User_tsk\tsk_config_and_callback.cpp</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>User_ita</GroupName>
-          <Files>
-            <File>
-              <FileName>ita_robot.cpp</FileName>
-              <FileType>8</FileType>
-              <FilePath>..\User_ita\ita_robot.cpp</FilePath>
-            </File>
-            <File>
-              <FileName>ita_robot.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\User_ita\ita_robot.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -466,16 +421,6 @@
               <FilePath>..\User_dvc\dvc_pmt45.h</FilePath>
             </File>
             <File>
-              <FileName>dvc_dr16.cpp</FileName>
-              <FileType>8</FileType>
-              <FilePath>..\User_dvc\dvc_dr16.cpp</FilePath>
-            </File>
-            <File>
-              <FileName>dvc_dr16.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\User_dvc\dvc_dr16.h</FilePath>
-            </File>
-            <File>
               <FileName>dvc_dwt.cpp</FileName>
               <FileType>8</FileType>
               <FilePath>..\User_dvc\dvc_dwt.cpp</FilePath>
@@ -496,16 +441,6 @@
               <FilePath>..\User_dvc\dvc_motor_dm.h</FilePath>
             </File>
             <File>
-              <FileName>Robstride.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\User_dvc\Robstride.h</FilePath>
-            </File>
-            <File>
-              <FileName>Robstride01.cpp</FileName>
-              <FileType>8</FileType>
-              <FilePath>..\User_dvc\Robstride01.cpp</FilePath>
-            </File>
-            <File>
               <FileName>dvc_motor_rs.cpp</FileName>
               <FileType>8</FileType>
               <FilePath>..\User_dvc\dvc_motor_rs.cpp</FilePath>
@@ -514,11 +449,6 @@
               <FileName>dvc_motor_rs.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\User_dvc\dvc_motor_rs.h</FilePath>
-            </File>
-            <File>
-              <FileName>dvc_airtool.cpp</FileName>
-              <FileType>8</FileType>
-              <FilePath>..\User_dvc\dvc_airtool.cpp</FilePath>
             </File>
           </Files>
         </Group>

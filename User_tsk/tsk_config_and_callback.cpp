@@ -38,23 +38,25 @@
 #include "drv_can.h"
 #include "drv_tim.h"
 #include "drv_bsp.h"
-#include "ita_robot.h"
-#include "dvc_motor_rs.h"
-#include "crt_weapons.h"
+//#include "ita_robot.h"
+//#include "dvc_motor_rs.h"
+//#include "crt_weapons.h"
+#include "dvc_motor_dji.h"
 /* Private macros ------------------------------------------------------------*/
 // static float vbat = 0;
 /* Private types -------------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
-Class_Chariot chariot;
-Class_Weapon_Grab Weapon_Grab;
+// Class_Chariot chariot;
+// Class_Weapon_Grab Weapon_Grab;
+Class_Motor_DJI_C610 Motor_DJI_C610_1;
 // 全局初始化完成标志位
 bool init_finished = false;
 uint32_t flag = 0;
-uint8_t exti10_flag = 0;
-uint8_t exti11_flag = 0;
-uint8_t exti12_flag = 0;
-uint8_t exti14_flag = 0;
+// uint8_t exti10_flag = 0;
+// uint8_t exti11_flag = 0;
+// uint8_t exti12_flag = 0;
+// uint8_t exti14_flag = 0;
 
 /* Private function declarations ---------------------------------------------*/
 
@@ -74,30 +76,30 @@ void Device_FDCAN1_Callback(Struct_FDCAN_Rx_Buffer *FDCAN_RxMessage)
   // M2006 电机数据反馈
   case 0x201:
   {
-    chariot.Chassis.Motor_Steer[0].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
+    Motor_DJI_C610_1.FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
     break;
   }
-  case 0x202:
-  {
-    chariot.Chassis.Motor_Steer[1].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
-    break;
-  }
-  case 0x203:
-  {
-    chariot.Chassis.Motor_Steer[2].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
-    break;
-  }
-  case 0x204:
-  {
-    chariot.Chassis.Motor_Steer[3].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
-    break;
-  }
+  // case 0x202:
+  // {
+  //   chariot.Chassis.Motor_Steer[1].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
+  //   break;
+  // }
+  // case 0x203:
+  // {
+  //   chariot.Chassis.Motor_Steer[2].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
+  //   break;
+  // }
+  // case 0x204:
+  // {
+  //   chariot.Chassis.Motor_Steer[3].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
+  //   break;
+  // }
 
-  case 0x205:
-  {
-    chariot.KFS.Motor_KFS_Rotate.FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
-    break;
-  }
+  // case 0x205:
+  // {
+  //   chariot.KFS.Motor_KFS_Rotate.FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
+  //   break;
+  // }
 
   default:
 
@@ -112,43 +114,43 @@ void Device_FDCAN1_Callback(Struct_FDCAN_Rx_Buffer *FDCAN_RxMessage)
  */
 void Device_FDCAN2_Callback(Struct_FDCAN_Rx_Buffer *FDCAN_RxMessage)
 {
-  switch (FDCAN_RxMessage->Header.Identifier)
-  {
-    // Vesc 电调数据反馈
-    case 0x931:
-    case 0x1031:
-    {
-      chariot.Chassis.Motor_Wheel[0].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
-      break;
-    }
-    case 0x932:
-    case 0x1032:
-    {
-      chariot.Chassis.Motor_Wheel[1].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
-      break;
-    }
-    case 0x933:
-    case 0x1033:
-    {
-      chariot.Chassis.Motor_Wheel[2].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
-      break;
-    }
-    case 0x934:
-    case 0x1034:
-    {
-      chariot.Chassis.Motor_Wheel[3].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
-      break;
-    }
+  // switch (FDCAN_RxMessage->Header.Identifier)
+  // {
+  //   // Vesc 电调数据反馈
+  //   case 0x931:
+  //   case 0x1031:
+  //   {
+  //     chariot.Chassis.Motor_Wheel[0].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
+  //     break;
+  //   }
+  //   case 0x932:
+  //   case 0x1032:
+  //   {
+  //     chariot.Chassis.Motor_Wheel[1].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
+  //     break;
+  //   }
+  //   case 0x933:
+  //   case 0x1033:
+  //   {
+  //     chariot.Chassis.Motor_Wheel[2].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
+  //     break;
+  //   }
+  //   case 0x934:
+  //   case 0x1034:
+  //   {
+  //     chariot.Chassis.Motor_Wheel[3].FDCAN_RxCpltCallback(FDCAN_RxMessage->Data);
+  //     break;
+  //   }
 
 
 
-    static uint8_t FDCAN_ID = FDCAN_RxMessage->Header.Identifier >> 8;
-    static uint8_t Master_ID = FDCAN_RxMessage->Header.Identifier;
-    switch (FDCAN_ID)
-    {
+  //   static uint8_t FDCAN_ID = FDCAN_RxMessage->Header.Identifier >> 8;
+  //   static uint8_t Master_ID = FDCAN_RxMessage->Header.Identifier;
+  //   switch (FDCAN_ID)
+  //   {
 
-    }
-  }
+  //   }
+  // }
 }
 
 /**
@@ -158,76 +160,76 @@ void Device_FDCAN2_Callback(Struct_FDCAN_Rx_Buffer *FDCAN_RxMessage)
  */
 void Device_FDCAN3_Callback(Struct_FDCAN_Rx_Buffer *FDCAN_RxMessage)
 {
-  switch (FDCAN_RxMessage->Header.Identifier)
-  {
-        // 达妙电机数据反馈 ID未确定
-    case 0x00:
-    {
-      chariot.Weapon_Grab.Motor_Boom.CAN_RxCpltCallback(FDCAN_RxMessage->Data);
-      break;
-    }
-    case 0xF0: // 0xF0 0xF1 0xF2
-    {
-      chariot.Weapon_Grab.Motor_Forearm.CAN_RxCpltCallback(FDCAN_RxMessage->Data);
-      break;
-    }
-    case 0xFD:
-    {
-      chariot.Weapon_Grab.Motor_Rotate.CAN_RxCpltCallback(FDCAN_RxMessage->Data);
-      break;
-    }
-  // 舵向编码器返回数据处理
-  case (0x001):
-  {
+  // switch (FDCAN_RxMessage->Header.Identifier)
+  // {
+  //       // 达妙电机数据反馈 ID未确定
+  //   case 0x00:
+  //   {
+  //     chariot.Weapon_Grab.Motor_Boom.CAN_RxCpltCallback(FDCAN_RxMessage->Data);
+  //     break;
+  //   }
+  //   case 0xF0: // 0xF0 0xF1 0xF2
+  //   {
+  //     chariot.Weapon_Grab.Motor_Forearm.CAN_RxCpltCallback(FDCAN_RxMessage->Data);
+  //     break;
+  //   }
+  //   case 0xFD:
+  //   {
+  //     chariot.Weapon_Grab.Motor_Rotate.CAN_RxCpltCallback(FDCAN_RxMessage->Data);
+  //     break;
+  //   }
+  // // 舵向编码器返回数据处理
+  // case (0x001):
+  // {
 
-    break;
-  }
-  case (0x003):
-  {
+  //   break;
+  // }
+  // case (0x003):
+  // {
 
-    break;
-  }
-  case (0x004):
-  {
+  //   break;
+  // }
+  // case (0x004):
+  // {
 
-    break;
-  }
-  // 舵向电机返回数据处理
-  case (0x201):
-  {
+  //   break;
+  // }
+  // // 舵向电机返回数据处理
+  // case (0x201):
+  // {
 
-    break;
-  }
-  case (0x203):
-  {
+  //   break;
+  // }
+  // case (0x203):
+  // {
 
-    break;
-  }
-  case (0x204):
-  {
+  //   break;
+  // }
+  // case (0x204):
+  // {
 
-    break;
-  }
+  //   break;
+  // }
 
-  case (0x931):
-  case (0x1031):
-  {
+  // case (0x931):
+  // case (0x1031):
+  // {
 
-    break;
-  }
-  case (0x933):
-  case (0x1033):
-  {
+  //   break;
+  // }
+  // case (0x933):
+  // case (0x1033):
+  // {
 
-    break;
-  }
-  case (0x934):
-  case (0x1034):
-  {
+  //   break;
+  // }
+  // case (0x934):
+  // case (0x1034):
+  // {
 
-    break;
-  }
-  }
+  //   break;
+  // }
+  // }
 }
 
 /**
@@ -248,9 +250,9 @@ void OPS9_UART1_Callback(uint8_t *Buffer, uint16_t Length)
  */
 void DR16_UART5_Callback(uint8_t *Buffer, uint16_t Length)
 {
-  chariot.DR16.DR16_UART_RxCpltCallback(Buffer);
-  // 底盘 云台 发射机构 的控制策略
-  chariot.TIM_Control_Callback();
+  // chariot.DR16.DR16_UART_RxCpltCallback(Buffer);
+  // // 底盘 云台 发射机构 的控制策略
+  // chariot.TIM_Control_Callback();
 }
 
 /**
@@ -308,8 +310,8 @@ void Orin_UART10_Callback(uint8_t *Buffer, uint16_t Length) // 测试串口有�
 
 void GPIO_EXTI10_Callback()
 {
-  exti10_flag++;
-  chariot.Chassis.Steer_PMT45[0].PMT45_EXTI_Callback_Steer();
+  // exti10_flag++;
+  // chariot.Chassis.Steer_PMT45[0].PMT45_EXTI_Callback_Steer();
 }
 
 /**
@@ -319,8 +321,8 @@ void GPIO_EXTI10_Callback()
 
 void GPIO_EXTI11_Callback()
 {
-  exti11_flag++;
-  chariot.Chassis.Steer_PMT45[1].PMT45_EXTI_Callback_Steer();
+  // exti11_flag++;
+  // chariot.Chassis.Steer_PMT45[1].PMT45_EXTI_Callback_Steer();
 }
 /**
  * @brief GPIO2外部中断回调函数
@@ -329,8 +331,8 @@ void GPIO_EXTI11_Callback()
 
 void GPIO_EXTI12_Callback()
 {
-  exti12_flag++;
-  chariot.Chassis.Steer_PMT45[2].PMT45_EXTI_Callback_Steer();
+  // exti12_flag++;
+  // chariot.Chassis.Steer_PMT45[2].PMT45_EXTI_Callback_Steer();
 }
 /**
  * @brief GPIO3外部中断回调函数
@@ -339,8 +341,8 @@ void GPIO_EXTI12_Callback()
 
 void GPIO_EXTI14_Callback()
 {
-	exti14_flag++;
-  chariot.Chassis.Steer_PMT45[3].PMT45_EXTI_Callback_Steer();
+	// exti14_flag++;
+  // chariot.Chassis.Steer_PMT45[3].PMT45_EXTI_Callback_Steer();
 }
 /**
  * @brief TIM4任务回调函数
@@ -350,12 +352,12 @@ uint8_t PC10, PC11, PC12, PE14,PE00,PE01;
 void Task100us_TIM4_Callback()
 {
   // todo
-  PC10 = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_10);
-  PC11 = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_11);
-  PC12 = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_12);
-  PE14 = HAL_GPIO_ReadPin(GPIOE, GPIO_PIN_14);
-	PE00 = HAL_GPIO_ReadPin(GPIOE, GPIO_PIN_0);
-	PE01 = HAL_GPIO_ReadPin(GPIOE, GPIO_PIN_1);
+  // PC10 = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_10);
+  // PC11 = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_11);
+  // PC12 = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_12);
+  // PE14 = HAL_GPIO_ReadPin(GPIOE, GPIO_PIN_14);
+	// PE00 = HAL_GPIO_ReadPin(GPIOE, GPIO_PIN_0);
+	// PE01 = HAL_GPIO_ReadPin(GPIOE, GPIO_PIN_1);
 
 }
 
@@ -364,7 +366,7 @@ void Task100us_TIM4_Callback()
  *
  */
 uint8_t mod100 = 0;
-
+float current = 0.0f;
 
 void Task1ms_TIM5_Callback()
 {
@@ -375,15 +377,16 @@ void Task1ms_TIM5_Callback()
   mod100++;
   if (mod100 >= 100)
   {
-    chariot.TIM_100ms_Alive_PeriodElapsedCallback();
-    
+    // chariot.TIM_100ms_Alive_PeriodElapsedCallback();
+    Motor_DJI_C610_1.TIM_100ms_Alive_PeriodElapsedCallback();
     mod100 = 0;
   }
 //  Weapon_Grab.Motor_Rotate.CAN_Send_Set_Rx_ID(0xF1);
 //  Weapon_Grab.Motor_Rotate.CAN_Send_Set_Tx_ID(0x71);
-
-  // FDCAN_Send_Data(&hfdcan1, 0x01, data, FDCAN_ID_Standard, 8);
-  chariot.TIM_2ms_Calculate_PeriodElapsedCallback();
+    Motor_DJI_C610_1.Set_Feedforward_Current(current);
+    Motor_DJI_C610_1.TIM_Calculate_PeriodElapsedCallback();
+		FDCAN_Send_Data(&hfdcan1, 0x200, FDCAN1_0x200_Tx_Data);
+  // chariot.TIM_2ms_Calculate_PeriodElapsedCallback();
 }
 /**
  * @brief 初始化任务
@@ -400,17 +403,17 @@ void Task_Init()
   FDCAN_Init(&hfdcan2, Device_FDCAN2_Callback);
 	FDCAN_Init(&hfdcan3, Device_FDCAN3_Callback);
   // UART初始化
-  UART_Init(&huart5, DR16_UART5_Callback, 36);
+  // UART_Init(&huart5, DR16_UART5_Callback, 36);
   // 定时器初始化
   TIM_Init(&htim4, Task100us_TIM4_Callback);
   TIM_Init(&htim5, Task1ms_TIM5_Callback);
-  chariot.Init(0.03);
- 
+  // chariot.Init(0.03);
+ Motor_DJI_C610_1.Init(&hfdcan1, Motor_DJI_ID_0x201, Motor_DJI_Control_Method_TORQUE);
   // 外部中断初始化(舵轮光电门校准)
-  GPIO_EXTI_Init(GPIO_PIN_10, GPIO_EXTI10_Callback);
-  GPIO_EXTI_Init(GPIO_PIN_11, GPIO_EXTI11_Callback);
-  GPIO_EXTI_Init(GPIO_PIN_12, GPIO_EXTI12_Callback);
-  GPIO_EXTI_Init(GPIO_PIN_14, GPIO_EXTI14_Callback);
+  // GPIO_EXTI_Init(GPIO_PIN_10, GPIO_EXTI10_Callback);
+  // GPIO_EXTI_Init(GPIO_PIN_11, GPIO_EXTI11_Callback);
+  // GPIO_EXTI_Init(GPIO_PIN_12, GPIO_EXTI12_Callback);
+  // GPIO_EXTI_Init(GPIO_PIN_14, GPIO_EXTI14_Callback);
 
   // 设备层初始化
 
